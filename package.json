@@ -1,15 +1,10 @@
 {
   "name": "face-off-faceit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "lint": "eslint ." },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.1",
+    "@neondatabase/serverless": "^1.0.2",
     "next": "15.5.29",
     "react": "19.3.1",
     "react-dom": "19.3.1",
