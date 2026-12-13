@@ -11,8 +11,8 @@ export async function GET() {
       .filter((player) => player.verificationStatus === 'verified')
       .sort((a, b) => b.elo5v5 - a.elo5v5)
       .slice(0, 100)
-      .map(({ telegramId, username, displayName, gameNick, elo5v5, elo2v2 }) => ({
-        telegramId, username, displayName, gameNick, elo5v5, elo2v2,
+      .map(({ username, displayName, gameNick, elo5v5, elo2v2 }) => ({
+        username, displayName, gameNick, elo5v5, elo2v2,
       })),
   });
 }
