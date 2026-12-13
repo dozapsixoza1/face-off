@@ -131,3 +131,11 @@ export async function countQueue(mode: '2v2' | '5v5'): Promise<number> {
   const rows = await sql`SELECT COUNT(*)::int AS count FROM queue_entries WHERE mode = ${mode}` as { count: number }[];
   return rows[0]?.count ?? 0;
 }
+
+
+export async function checkDatabase(): Promise<boolean> {
+  await ensureSchema();
+  const sql = db();
+  const rows = await sql`SELECT 1 AS ok` as { ok: number }[];
+  return Number(rows[0]?.ok) === 1;
+}
